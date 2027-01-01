@@ -1,8 +1,8 @@
-# Simple Challenges
+# Simple Challenges 26.4.1-r1
 
 [English](README.md) | [Deutsch](README.de.md)
 
-Ein Minecraft-Challenge-Plugin für **Paper 26.3**, um gemeinsam mit Freunden zu spielen.
+Ein Minecraft-Challenge-Plugin für **Paper 26.4.1**, um gemeinsam mit Freunden zu spielen.
 
 Inspiriert von den Videos von **BastiGHG** wollte ich Minecraft-Challenges selbst mit meinen Freunden spielen. Dafür habe ich dieses Plugin entwickelt und stelle es auch anderen zur Verfügung.
 
@@ -10,26 +10,27 @@ Inspiriert von den Videos von **BastiGHG** wollte ich Minecraft-Challenges selbs
 
 | Modus | So funktioniert es |
 | --- | --- |
-| **Random Items · Solo** | Sammle zufällige Items vor Ablauf der Zeit. Die meisten Punkte gewinnen. |
-| **Random Items · Duo** | Teams mit bis zu zwei Spielern teilen Ziele, Punkte, Skips und einen Rucksack. |
+| **Random Items - Solo** | Sammle zufällige Items vor Ablauf der Zeit. Die meisten Punkte gewinnen. |
+| **Random Items - Duo** | Teams mit bis zu zwei Spielern teilen Ziele, Punkte, Skips und einen Rucksack. |
 | **Achievement Challenge** | Erreiche innerhalb des Zeitlimits möglichst viele Minecraft-Fortschritte. Rezeptfreischaltungen zählen nicht. |
 | **Duo Bingo** | Teams teilen eine Karte mit 20 Aufgaben. Wer die eingestellte Anzahl zuerst erfüllt, gewinnt. Eine Reihe ist nicht nötig; ein Team kann auch allein gespielt werden. |
 | **Skyblock Bingo** | Starte auf deiner eigenen Insel und vervollständige eine Reihe, Spalte oder Diagonale auf der gemeinsamen Bingo-Karte. |
-| **Mob Battle · Solo - Neu in 1.1.0** | Jage zufällig zugewiesene Mobs. Kills und Skips geben Punkte; die meisten Punkte gewinnen. |
-| **Mob Battle · Duo - Neu in 1.1.0** | Teams teilen Ziele, Punkte, Skips und einen Rucksack. Friendly Fire ist aktiviert. |
-| **XP Battle - Neu in 1.1.0** | Erreiche das höchste XP-Level vor Ablauf der Zeit. Tod und ausgegebene Level verringern deinen Rekord nicht. |
-| **Chunkbound · Co-op - Neu in 1.1.0** | Schaltet Nachbarchunks für 1, 2, 3 … Level frei und besiegt gemeinsam den Enderdrachen. Auch der Nether hat freikaufbare Chunks; Portal-Ankunftschunks sind kostenlos und das End ist normal. |
+| **Mob Battle - Solo - Neu in 1.1.0** | Jage zufällig zugewiesene Mobs. Kills und Skips geben Punkte; die meisten Punkte gewinnen. |
+| **Mob Battle - Duo - Neu in 1.1.0** | Teams teilen Ziele, Punkte, Skips und einen Rucksack. Friendly Fire ist aktiviert. |
+| **XP Battle - Neu in 1.1.0** | Wähle, ob dein höchstes Level oder dein Level bei Spielende zählt. Über die Erfahrungsflasche im Startmenü kannst du wechseln. Standardmäßig zählt weiterhin das höchste Level. |
+| **Speedrun Battle - Solo** | Jeder startet in einer eigenen Welt mit demselben Seed. Wer zuerst den Enderdrachen besiegt, gewinnt. Zwischenzeiten und Bestzeiten werden gespeichert. |
+| **Chunkbound - Co-op - Neu in 1.1.0** | Schaltet Nachbarchunks für 1, 2, 3 … Level frei und besiegt gemeinsam den Enderdrachen. Auch der Nether hat freikaufbare Chunks; Portal-Ankunftschunks sind kostenlos und das End ist normal. |
 
-Random Items, Mob Battle und Achievements laufen standardmäßig **zwei Stunden**. XP Battle hat ein einstellbares Zeitlimit. Bingo und Chunkbound haben kein Zeitlimit.
+Random Items, Mob Battle und Achievements laufen standardmäßig **zwei Stunden**. XP Battle hat ein einstellbares Zeitlimit. Bingo, Chunkbound und Speedrun Battle haben kein Zeitlimit.
 
-Alle Modi verwenden separate Welten und unterstützen Pause/Resume über Serverneustarts hinweg. Bei der Rückkehr werden Lobby-Inventar und Spielerzustand wiederhergestellt. Zum Fortsetzen müssen alle ursprünglichen Teilnehmer online sein.
+Standardmäßig verwenden die Modi separate Welten. Die meisten manuell gestarteten Runden in neuen Welten unterstützen Pause/Resume über Serverneustarts hinweg. Speedrun Battle wird nach einem Serverneustart nicht fortgesetzt. Bei der Rückkehr werden Lobby-Inventar und Spielerzustand wiederhergestellt. Zum Fortsetzen müssen alle ursprünglichen Teilnehmer online sein.
 
 Während der Vorbereitung zeigt eine Bossbar den aktuellen Schritt, die Wartezeit und den Fortschritt, soweit messbar. Random Items und Mob Battle zeigen außerdem Spieler-Richtungsmarkierungen über der Hotbar. Mit `locator-bar: false` unter dem jeweiligen Modus schaltest du sie aus.
 
 ## Installation und Einstieg
 
-1. Verwende **Java 25** und einen **Paper-26.3-Server**.
-2. Pack `SimpleChallenges-1.1.0.jar` in `plugins/` und starte den Server neu.
+1. Verwende **Java 25** und einen **Paper-26.4.1-Server**.
+2. Pack `SimpleChallenges-26.4.1-r1.jar` in `plugins/` und starte den Server neu.
 3. Öffne mit `/challenge` die Modusauswahl. Zum Starten/Verwalten der Runden brauchst du OP oder `simplechallenges.challenge.admin`.
 
 Das Menü beginnt mit **Competitive** (gegeneinander) und **Cooperative** (zusammen). Unter Competitive findest du **Challenges** mit Random Items, Mob Battle, Achievements und XP Battle sowie **Bingos** mit Duo Bingo und Skyblock Bingo. Unter Cooperative steht **Chunkbound**. Solo und Duo stehen jeweils zusammen; **Back** führt zum vorherigen Menü.
@@ -39,7 +40,7 @@ Ersetze beim Upgrade die alte JAR und behalte ihren Datenordner für den automat
 | Befehl | Funktion                                                                                                                                                            |
 | --- |---------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `/challenge` | Modusauswahl öffnen.                                                                                                                                                |
-| `/challenge start <mode> [seed]` | Starte `randomitems`, `randomitemsduo`, `mobbattle`, `mobbattleduo`, `achievements`, `duobingo`, `skyblock`, `xpbattle` oder `chunkbound`, optional mit Seed. |
+| `/challenge start <mode> [seed]` | Starte `randomitems`, `randomitemsduo`, `mobbattle`, `mobbattleduo`, `achievements`, `duobingo`, `skyblock`, `xpbattle`, `speedrun` oder `chunkbound`, optional mit Seed. |
 | `/challenge pause` / `/challenge resume` | Die aktuelle Runde speichern oder fortsetzen.                                                                                                                       |
 | `/challenge stop` | Die aktive Runde beenden und zur Lobby zurückkehren.                                                                                                                |
 | `/challenge discard` | Eine pausierte Runde verwerfen.                                                                                                                                     |
@@ -51,7 +52,38 @@ Ersetze beim Upgrade die alte JAR und behalte ihren Datenordner für den automat
 
 Bei Bingo und Skyblock beendet ein weiteres `/result` nach der letzten Karte die Ergebnisphase und bringt alle zurück zur Lobby.
 
-## Welt-Seeds · Neu in 1.1.0
+## Lobby-Schilder und Startoptionen
+
+Im Startmenü kannst du bei unterstützten Modi zwischen **Create new world** und **Run in this world** wählen. Änderungen an einer bestehenden Welt bleiben erhalten. Diese Runden können nicht pausiert werden. Skyblock Bingo, Chunkbound und Speedrun Battle brauchen neue Welten.
+
+Für ein Lobby-Schild brauchst du OP oder `simplechallenges.lobby.setup`. Schreibe diese vier Zeilen auf die Vorderseite:
+
+```text
+[SC]
+randomitems
+2
+4
+```
+
+Die erste Zeile kennzeichnet das Schild. In der zweiten steht der Modus. Die dritte legt die Mindestspielerzahl fest, die vierte die maximale Teilnehmerzahl. Schreibe dort nur Zahlen hin. Erlaubt sind 2 bis 16 Spieler, das Maximum darf nicht kleiner als das Minimum sein.
+
+| Modus | Zweite Zeile |
+| --- | --- |
+| Random Items - Solo | `randomitems` |
+| Random Items - Duo | `randomitemsduo` |
+| Achievement Challenge | `achievements` |
+| Duo Bingo | `duobingo` |
+| Skyblock Bingo | `skyblock` |
+| Mob Battle - Solo | `mobbattle` |
+| Mob Battle - Duo | `mobbattleduo` |
+| XP Battle | `xpbattle` |
+| Speedrun Battle | `speedrun` |
+
+Per Rechtsklick trittst du bei, mit `/challenge leave` verlässt du die Lobby. Mehrere Gruppen können gleichzeitig spielen. Ergebnisse werden automatisch aufgedeckt. Duo-Runden brauchen mindestens zwei Teams. Chunkbound startest du über das Menü oder einen Befehl.
+
+Mit `lobby.sign-language: de` oder `en` stellst du die Sprache der Schilder ein. Die Menüs bleiben auf Englisch.
+
+## Welt-Seeds - Neu in 1.1.0
 
 Gib hinter dem Modusnamen eine Zahl oder Text an, um dieselbe Welt erneut zu spielen oder mit anderen zu teilen:
 
@@ -66,7 +98,7 @@ Text wird immer in denselben Zahlen-Seed umgewandelt; Großschreibung und Leerze
 
 Die Einstellungen liegen in **`plugins/SimpleChallenges/`**. Bearbeite die YAML-Dateien, starte den Server neu und beginne eine neue Runde, um aktualisierte Aufgabenlisten zu verwenden.
 
-### Allgemeine Einstellungen — `config.yml`
+### Allgemeine Einstellungen - `config.yml`
 
 | Abschnitt | Einstellmöglichkeiten |
 | --- | --- |
@@ -128,7 +160,7 @@ Mit `bingo.board-size` legst du die Kartengröße fest. Die Gewinnreihe umfasst 
 
 Unter `modes.skyblock.generator.starter-chest.items` verwendest du Einträge wie `LAVA_BUCKET:1` oder `ICE:2`. Angelbeute verwendet `item`, `min`, `max` und eine relative Gewichtung `weight`; `keep-vanilla-percent` bestimmt, wie oft der normale Fang erhalten bleibt. Die Datei `skyblock_template.json` definiert die Insel für neue Runden und Insel-Resets.
 
-### Random-Items-Filter — `blacklist-config.yml`
+### Random-Items-Filter - `blacklist-config.yml`
 
 Der Server liefert den **aktuellen Item-Katalog** automatisch. Beide Random-Items-Modi wenden diese Filter an:
 
@@ -149,7 +181,7 @@ Bei aktiviertem CSV-Export schreibt das Plugin:
 
 Bearbeite **`blacklist-config.yml`**, nicht die CSVs. Die Exporte werden beim Laden eines Random-Items-Modus neu erstellt. Das Material der Skip-Tokens ist immer von den Zielen ausgeschlossen.
 
-### Mob-Battle-Filter — `mob-blacklist-config.yml`
+### Mob-Battle-Filter - `mob-blacklist-config.yml`
 
 Schließe Ziele mit `entity-blacklist.entities` oder `name-filters.patterns` aus. `PLAYER` kann auch beim Alleinspielen erscheinen; Mob Battle Duo erlaubt Friendly Fire. Zum Ausschließen trage `PLAYER` in die Blacklist ein.
 
